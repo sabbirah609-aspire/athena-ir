@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "athena-ir"
+version = "0.1.0"
+description = "AI-driven autonomous threat hunting and incident response with a formally verified containment core"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [{name = "ATHENA-IR contributors"}]
+keywords = ["threat-hunting", "incident-response", "formal-verification", "llm-agents", "security"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Information Technology",
+    "Topic :: Security",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "pydantic>=2.6",
+    "pyyaml>=6.0",
+    "structlog>=24.1",
+    "networkx>=3.2",
+    "numpy>=1.26",
+    "scikit-learn>=1.4",
+]
+
+[project.optional-dependencies]
+llm = ["openai>=1.30"]           # real LLM planner backend (optional; mock ships by default)
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "hypothesis>=6.98",
+    "ruff>=0.4",
+    "mypy>=1.10",
+]
+
+[project.scripts]
+athena-ir = "athena_ir.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/athena_ir"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4", "SIM", "RUF"]
+ignore = ["N818"]   # exception names are intentional domain language
+
+[tool.mypy]
+python_version = "3.11"
+packages = ["athena_ir"]
