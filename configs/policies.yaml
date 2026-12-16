@@ -1,0 +1,22 @@
+# ATHENA-IR policy — every field here is enforced by the deterministic
+# Policy Kernel (src/athena_ir/core/policy.py). Changes must be reflected
+# in tests/test_policy.py.
+
+min_confidence: 0.7
+max_blast_radius: 3
+require_rollback_plan_for:
+  - isolate_host
+  - kill_process
+  - block_ip
+human_approval_for:
+  - isolate_fleet
+  - wipe_host
+protected_hosts:
+  - host-dns-01          # critical infra: never auto-contained
+allowed_actions:
+  - collect_triage
+  - isolate_host
+  - kill_process
+  - block_ip
+  - open_ticket
+  - snapshot_host

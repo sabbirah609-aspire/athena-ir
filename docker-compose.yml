@@ -1,0 +1,26 @@
+version: "3.9"
+
+services:
+  engine:
+    build: .
+    command: ["python", "-m", "athena_ir.demo"]
+    environment:
+      ATHENA_CONFIG_DIR: /app/configs
+      ATHENA_LOG_LEVEL: INFO
+    volumes:
+      - ./configs:/app/configs:ro
+    depends_on:
+      - mock-edr
+      - mock-siem
+
+  mock-edr:
+    build: .
+    command: ["python", "-m", "athena_ir.integrations.mock_server", "--kind", "edr", "--port", "9001"]
+    ports:
+      - "9001:9001"
+
+  mock-siem:
+    build: .
+    command: ["python", "-m", "athena_ir.integrations.mock_server", "--kind", "siem", "--port", "9002"]
+    ports:
+      - "9002:9002"
