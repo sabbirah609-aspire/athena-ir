@@ -1,0 +1,11 @@
+name: exfiltration-response
+triggers: [exfiltration]
+auto_execute: true
+rollback_all: true
+steps:
+  - name: isolate
+    action_type: isolate_host
+    on_failure: escalate
+  - name: ticket
+    action_type: open_ticket
+    on_failure: continue

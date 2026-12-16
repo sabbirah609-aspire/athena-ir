@@ -1,0 +1,11 @@
+name: lateral-movement-response
+triggers: [lateral_movement]
+auto_execute: true
+rollback_all: true
+steps:
+  - name: collect
+    action_type: collect_triage
+    on_failure: continue
+  - name: isolate
+    action_type: isolate_host
+    on_failure: escalate

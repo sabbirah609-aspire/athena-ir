@@ -1,0 +1,14 @@
+name: ransomware-response
+triggers: [ransomware]
+auto_execute: true
+rollback_all: true
+steps:
+  - name: snapshot_first
+    action_type: snapshot_host
+    on_failure: abort
+  - name: isolate
+    action_type: isolate_host
+    on_failure: escalate
+  - name: ticket
+    action_type: open_ticket
+    on_failure: continue
